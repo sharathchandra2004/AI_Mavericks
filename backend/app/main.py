@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Import route modules
-from app.routes import resume, scoring, dashboard, feedback, bot
+from app.routes import resume, scoring, dashboard, feedback, bot, action_plan
 
 # Create FastAPI app
 app = FastAPI(
@@ -32,6 +32,7 @@ app.include_router(scoring.router, prefix="/api/scoring", tags=["Scoring"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
 app.include_router(feedback.router, prefix="/api/feedback", tags=["Feedback"])
 app.include_router(bot.router, prefix="/api/bot", tags=["Chatbot"])
+app.include_router(action_plan.router, prefix="/api/action-plan", tags=["Action Plan"])
 
 @app.get("/")
 async def root():
